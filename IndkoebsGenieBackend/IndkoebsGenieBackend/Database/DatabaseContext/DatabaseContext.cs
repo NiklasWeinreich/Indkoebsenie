@@ -7,7 +7,6 @@ namespace IndkoebsGenieBackend.Database.DatabaseContext
     public class DatabaseContext : DbContext
     {
         public DatabaseContext(DbContextOptions<DatabaseContext> options) : base(options) { }
-
         public DbSet<User> Users { get; set; }
         public DbSet<ShoppingList> ShoppingLists { get; set; }
 
@@ -33,6 +32,7 @@ namespace IndkoebsGenieBackend.Database.DatabaseContext
             modelBuilder.Entity<User>().HasData(
                 new User
                 {
+                    Id = 1,
                     Firstname = "Niklas",
                     LastName = "Hansen",
                     Email = "NiklasWeinreichhansen@hotmail.com",

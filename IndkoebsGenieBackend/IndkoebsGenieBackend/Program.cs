@@ -1,11 +1,33 @@
 
+using IndkoebsGenieBackend.Database.DatabaseContext;
+using Microsoft.EntityFrameworkCore;
+
 namespace IndkoebsGenieBackend
 {
     public class Program
     {
         public static void Main(string[] args)
         {
+            var AllowCorsPolicy = "_allowCorsPolicy"; 
+
             var builder = WebApplication.CreateBuilder(args);
+
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy(name: AllowCorsPolicy,
+                    policy =>
+                    {
+                        policy.WithOrigins("http://localhost:4200")
+                              .AllowAnyHeader()
+                              .AllowAnyMethod()
+                              .AllowAnyOrigin();
+                    });
+            });
+
+            builder.Services.AddDbContext<DatabaseContext>(options =>
+            options.UseSqlServer(
+                builder.Configuration.GetConnectionString("DefaultConnection")));
+
 
             // Add services to the container.
 
@@ -24,6 +46,8 @@ namespace IndkoebsGenieBackend
             }
 
             app.UseHttpsRedirection();
+
+            app.UseCors(AllowCorsPolicy);
 
             app.UseAuthorization();
 
